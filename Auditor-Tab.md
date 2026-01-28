@@ -126,18 +126,49 @@ Shows Quest-specific metrics:
 
 ## Extended Auditor Sections
 
-### Avatar Components
+### PhysBones
 
-Finds VRChat avatar components that don't belong in worlds.
+Monitors VRCPhysBone performance metrics in your scene.
+
+**Scene Statistics:**
+- **Components** - Total number of VRCPhysBone components
+- **Total Transforms** - Number of bones being simulated
+- **Unique Colliders** - Distinct colliders referenced across all PhysBones
+- **Collision Checks** - Total collision checks per frame (bones × colliders)
+
+**Performance Impact:**
+PhysBones run entirely on CPU. Collision checks are the most expensive operation - each bone checks against each assigned collider every frame.
+
+**Color Coding:**
+- Normal - Under 64 collision checks per component
+- Yellow - 64-128 collision checks (consider optimizing)
+- Red - Over 128 collision checks (high CPU cost)
+
+**Component List:**
+Shows each PhysBone component sorted by collision check count:
+- Object name
+- Bone count
+- Collider count
+- Collision checks
+- **Sel** button to select in hierarchy
+
+**Optimization Tips:**
+- Reduce collider assignments where possible
+- Use fewer bones in chains
+- Consider disabling collision on less important PhysBones
+
+### Missing Scripts
+
+Finds and removes broken/missing script references in your scene.
 
 **What it finds:**
-- **VRCAvatarDescriptor** (Critical) - Blocks world upload
-- **VRCPhysBone** - Often leftover from avatar imports
-- **VRCPhysBoneCollider** - Often leftover from avatar imports
+- Components where the script file is missing or can't be loaded
+- Shows as yellow warning "The associated script can not be loaded" in Inspector
 
 **How to fix:**
-- Check components to remove
-- Click **Remove Checked Components**
+- Check items to remove in the list
+- Click **Remove Missing Scripts (Checked)** to remove selected
+- Or click **Remove ALL Missing Scripts** to clean everything
 
 ### Audio Audit
 
