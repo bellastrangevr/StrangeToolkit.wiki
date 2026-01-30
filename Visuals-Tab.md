@@ -11,6 +11,8 @@ The Visuals tab provides a streamlined lighting workflow, GPU instancing tools, 
 
 The Lighting Workflow section provides a streamlined 3-step process for setting up world lighting. A PC/Quest mode indicator shows your current build target.
 
+> **Important:** For objects to receive baked lighting, they must be marked as **Static** (specifically **Contribute GI**) in the Inspector. Non-static objects will only receive light from Light Probes or realtime lights.
+
 ### Step 1: Setup & Configuration
 
 One-click buttons apply optimized lighting settings based on your target platform.
