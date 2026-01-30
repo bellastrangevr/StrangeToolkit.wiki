@@ -88,6 +88,7 @@ The Object Auto-Cleanup section helps you track and reset pickupable objects to 
 - Automatically drops held pickups before reset
 - Resets Rigidbody velocities
 - Optional audio feedback on reset
+- **Global Sync** option to sync reset action to all players
 
 ### Setting Up Object Cleanup
 
@@ -106,10 +107,17 @@ The Object Auto-Cleanup section helps you track and reset pickupable objects to 
 ### StrangeCleanup Inspector
 
 The custom inspector provides:
+- **Global Sync** toggle to sync reset to all players
 - **Tracked Objects** list with individual remove buttons
 - **Collider Management**: Add Box/Sphere/Capsule/Mesh colliders
 - **UI Button Creation**: Add or remove world-space UI buttons
 - **Audio Source**: Optional audio feedback configuration
+
+### Global Sync
+
+When **Global Sync** is enabled:
+- Reset action syncs to all players in the instance
+- All players see objects return to their starting positions
 
 ### Use Cases
 - Pickup objects that players drop around the world

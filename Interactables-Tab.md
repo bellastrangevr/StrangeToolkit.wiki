@@ -56,10 +56,25 @@ Select the object with StrangeToggle and configure in the Inspector. Settings ar
 
 | Property | Description |
 |----------|-------------|
-| Persistence ID | Unique identifier for state saving |
-| Use Persistence | Enable/disable state saving |
-| Default On | Starting state when persistence is disabled or no saved state exists |
+| Default On | Starting state when no saved state exists |
+| Global Sync | Sync toggle state to all players (mutually exclusive with persistence) |
+| Use Persistence | Save state per-player across sessions (mutually exclusive with global sync) |
+| Persistence ID | Unique identifier for state saving (only shown when persistence is enabled) |
 | Scene Hub | Reference to the StrangeHub (auto-linked) |
+
+### Global Sync vs Persistence
+
+Smart Toggles support two modes:
+
+**Global Sync** - State syncs to all players including late joiners
+- When one player toggles, all players see the change
+- Late joiners see the current state
+- No per-player memory
+
+**Persistence** - State saved per-player
+- Each player has their own toggle state
+- State persists across sessions
+- Other players don't see your toggles
 
 #### Trigger Section
 
@@ -89,7 +104,7 @@ When working with prefab instances, the inspector shows an **Unpack Prefab** opt
 2. New state is saved to StrangeHub with the persistence ID
 3. When the player rejoins, state is restored
 
-**Note:** Persistence is per-player, not global. Each player has their own saved state.
+**Note:** Persistence is per-player, not global. Each player has their own saved state. Use **Global Sync** if you want all players to see the same state.
 
 ### Editor Visualization
 
