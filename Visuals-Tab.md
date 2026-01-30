@@ -5,43 +5,118 @@
 > *Coming soon - video tutorial placeholder*
 > <!-- Replace with: [![Video Title](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID) -->
 
-The Visuals tab provides lighting tools and material management utilities.
+The Visuals tab provides a streamlined lighting workflow, GPU instancing tools, and material management utilities.
 
-## Lighting Tools
+## Lighting Workflow
 
-### Light Probe Groups
+The Lighting Workflow section provides a streamlined 3-step process for setting up world lighting. A PC/Quest mode indicator shows your current build target.
 
-Light probes capture lighting information for dynamic objects. Without them, moving objects won't receive proper lighting from baked lights.
+### Step 1: Setup & Configuration
 
-**Create Light Probe Group:**
-- Click to add a Light Probe Group component to your scene
-- Position probes throughout your playable space
-- Bake lighting to populate the probes
+One-click buttons apply optimized lighting settings based on your target platform.
 
-### Light Probe Proxy Volumes (LPPV)
+#### PC Mode (Windows/Standalone Build Target)
 
-LPPVs provide better lighting for large dynamic objects by sampling multiple probe points.
+**Apply Recommended PC Settings:**
+- Lightmapper: Progressive GPU
+- Mixed Lighting: Shadowmask
+- Directional Mode: Directional
+- Lightmap Resolution: 20 texels/unit
+- Direct Samples: 64, Indirect Samples: 512
+- Bounces: 4
 
-**Supported Systems:**
-- **VRC LPPV** - VRChat's built-in system (if detected)
-- **RedSim LPPV** - Third-party alternative (if detected)
+**Apply Bakery PC Settings** (if Bakery installed):
+- Render Mode: Shadowmask
+- Directional Mode: Dominant
+- Bounces: 5
+- Samples: 16
+- Texels Per Unit: 15
 
-**Adding LPPVs:**
-1. Select target object(s)
-2. Click the appropriate LPPV button
-3. The component will be attached
+#### Quest Mode (Android Build Target)
 
-### Bakery Integration
+**Apply Recommended Quest Settings:**
+- Lightmapper: Progressive GPU
+- Mixed Lighting: Subtractive
+- Directional Mode: Non-Directional (saves VRAM)
+- Lightmap Resolution: 12 texels/unit
+- Direct Samples: 32, Indirect Samples: 256
+- Bounces: 2
+- Lightmap Compression: High Quality
 
-If [Bakery](https://assetstore.unity.com/packages/tools/level-design/bakery-gpu-lightmapper-122218) is installed, additional options appear:
+**Apply Bakery Quest Settings** (if Bakery installed):
+- Render Mode: Subtractive
+- Directional Mode: None
+- Bounces: 2
+- Samples: 8
+- Texels Per Unit: 10
 
-- **Create Direct Light** - Bakery direct light component
-- **Create Sky Light** - Bakery sky lighting
-- **Create Point Light** - Bakery point light
+### Lighting Presets
+
+Save and load complete lighting configurations:
+
+1. **Save Current**: Captures all current Unity and Bakery lighting settings to a preset asset
+2. **Load**: Applies a saved preset to your scene
+
+Presets store:
+- Unity lightmapper settings (lightmapper type, mixed mode, directional mode, resolution, samples, bounces)
+- Bakery settings (if installed): render mode, directional mode, bounces, samples, texels per unit
+
+### Step 2: Scene Volumes (Probes & LPPV)
+
+Auto-generate light probe volumes for your scene:
+
+1. Set **Max Size** for volume dimensions (default: 250)
+2. Click **Auto-Generate** to create volumes based on scene bounds
+
+### Step 3: Baking
+
+- **Open Bakery** (if installed) - Opens the Bakery window for GPU lightmapping
+- **Open Lighting** (if Bakery not installed) - Opens Unity's Lighting window
+
+## GPU Instancing Tools
+
+The GPU Instancing section helps optimize draw calls through material instancing and consolidation.
+
+### Ready for Instancing
+
+Objects grouped by mesh and material that are ready for GPU instancing:
+- Shows mesh name, material name, and object count
+- Indicates which objects are static batched (greyed out)
+- Per-object selection with checkboxes
+- **Sel** button to select objects in hierarchy
+- **Switch to Static** / **Switch to Instancing** buttons for quick conversion
+
+### Material Consolidation Candidates
+
+Meshes using multiple materials that could benefit from consolidation:
+- Groups objects by mesh, then by material
+- Material thumbnail previews
+- Per-object selection within material groups
+- **Master Material** dropdown to select target material
+- **Consolidate Selected** to merge materials
+
+### Static Batching Integration
+
+GPU Instancing and Static Batching are mutually exclusive. The UI helps manage this:
+- Objects marked for instancing are greyed out in static batching
+- Objects with static batching enabled are greyed out in instancing
+- Quick toggle buttons to switch between modes
+
+### Minimum Instance Count
+
+Configure the threshold for displaying instance groups (default: 5+ objects).
 
 ## Material Manager
 
 The Material Manager helps you batch-modify materials across your scene.
+
+### Material List Display
+
+Each material in the list shows:
+- **Thumbnail** - Preview of the material
+- **Material name** - The asset name
+- **Sel** button - Select the material in the Project window
+- **X** button - Remove from the list
 
 ### Whitelist vs Blacklist Mode
 

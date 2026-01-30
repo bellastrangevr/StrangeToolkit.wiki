@@ -124,6 +124,87 @@ Shows Quest-specific metrics:
 - Total VRAM used by textures
 - Quest has limited VRAM
 
+## GPU Instancing Audit
+
+GPU Instancing allows the GPU to render multiple copies of the same mesh in a single draw call, significantly improving performance for repeated objects like trees, props, and decorations.
+
+### Understanding the Interface
+
+The GPU Instancing audit is divided into two main sections:
+
+#### Ready for Instancing
+
+Groups that share the same mesh **and** the same material are ready to be instanced immediately.
+
+**Display:**
+- Mesh name
+- Material name with instancing status: `[INST]` (enabled) or `[---]` (disabled)
+- Active count (e.g., "5/7 active" means 5 checked out of 7 total)
+- Static batched count (greyed out objects)
+
+**Per-Object Controls:**
+- **Checkbox** - Include/exclude from instancing operations
+- **Sel** button - Select in hierarchy
+- **Switch to Instancing** - For static batched objects, removes static flag and marks for instancing
+
+**Actions:**
+- **Enable Instancing on All Materials** - Enables GPU Instancing on all materials in the ready groups
+- **Mark Selected for Instancing** - Marks checked objects for instancing (excludes from static batching)
+
+#### Material Consolidation Candidates
+
+Meshes that use multiple different materials need consolidation before they can be instanced efficiently.
+
+**Display:**
+- Mesh name
+- Number of different materials
+- Total object count
+
+**Material Groups:**
+Each material group appears as a visual box showing:
+- Small material thumbnail (32x32)
+- Grid of objects using that material
+- Individual checkboxes per object
+
+**Master Material Selection:**
+Use the dropdown to select which material all objects should use. The master material will replace all other materials during consolidation.
+
+**Actions:**
+- **Consolidate Selected to Master Material** - Replaces materials on all checked objects with the master material
+
+### Static Batching Integration
+
+GPU Instancing and Static Batching are mutually exclusive - an object can only use one or the other.
+
+**For objects that are instancing candidates:**
+- If marked for instancing: greyed out in Static Batching section with `[Instanced]` label
+- **Switch to Static** button - Removes from instancing, enables static batching
+
+**For static batched objects:**
+- Greyed out in Instancing section with `[Static Batched]` label
+- **Switch to Instancing** button - Removes static flag, marks for instancing
+
+**Note:** Objects not detected as instancing candidates (not part of any instance group) follow normal static batching rules without any special toggle UI.
+
+### When to Use GPU Instancing vs Static Batching
+
+| Feature | GPU Instancing | Static Batching |
+|---------|----------------|-----------------|
+| **Best for** | Many copies of same mesh/material | Unique objects that never move |
+| **Memory** | Lower (shared mesh data) | Higher (combined mesh data) |
+| **Draw calls** | Reduced (1 per instance group) | Reduced (1 per batch) |
+| **Movement** | Objects can move individually | Objects cannot move |
+| **Requirements** | Same mesh + material, instancing enabled | Static flag enabled |
+
+**Recommended workflow:**
+1. Use GPU Instancing for repeated props (trees, rocks, furniture)
+2. Use Static Batching for unique architecture and terrain
+3. Keep dynamic objects (pickups, animated) as neither
+
+### Minimum Instance Count
+
+Objects are only shown as instancing candidates if there are at least 5 copies of the same mesh. Individual or few-copy meshes won't benefit significantly from instancing.
+
 ## Extended Auditor Sections
 
 ### PhysBones

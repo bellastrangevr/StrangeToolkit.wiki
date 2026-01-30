@@ -12,12 +12,16 @@ Expansions are self-contained feature packs that live in the `Expansions/` folde
 
 ## Viewing Installed Expansions
 
-The Expansions tab displays:
+The tab displays:
 
 1. **Expansion Name** - Display name from config
 2. **Version** - Current version number
 3. **Description** - What the expansion does
 4. **Available Behaviors** - UdonSharp components you can add to your scene
+
+Status indicators:
+- **Green dot** - Expansion is properly configured
+- **Yellow dot** - Expansion folder exists but `Config.asset` is missing
 
 ## Adding Expansion Components
 

@@ -31,18 +31,9 @@ The component will be added with:
 
 ### Configuring the Toggle
 
-Select the object with StrangeToggle and configure in the Inspector:
+Select the object with StrangeToggle and configure in the Inspector. Settings are organized into 4 expandable sections:
 
-#### Basic Settings
-
-| Property | Description |
-|----------|-------------|
-| Persistence ID | Unique identifier for state saving |
-| Use Persistence | Enable/disable state saving |
-| Default On | Starting state when persistence is disabled or no saved state exists |
-| Scene Hub | Reference to the StrangeHub (auto-linked) |
-
-#### Visual Targets
+#### Action Section
 
 | Property | Description |
 |----------|-------------|
@@ -53,13 +44,44 @@ Select the object with StrangeToggle and configure in the Inspector:
 | Animators | Animator components to sync |
 | Animator Bool Param | Name of the bool parameter to set |
 
-#### Audio
+#### Feedback Section
 
 | Property | Description |
 |----------|-------------|
 | Sound Source | AudioSource component to play sounds |
 | On Sound | AudioClip to play when toggled ON |
 | Off Sound | AudioClip to play when toggled OFF |
+
+#### Brain Section
+
+| Property | Description |
+|----------|-------------|
+| Persistence ID | Unique identifier for state saving |
+| Use Persistence | Enable/disable state saving |
+| Default On | Starting state when persistence is disabled or no saved state exists |
+| Scene Hub | Reference to the StrangeHub (auto-linked) |
+
+#### Trigger Section
+
+| Property | Description |
+|----------|-------------|
+| Collider | Interaction collider (add via inspector buttons) |
+| UI Toggle | World-space UI toggle (add via inspector buttons) |
+
+### World-Space UI Toggle
+
+Create a VRChat-compatible world-space UI toggle for your Smart Toggle:
+
+1. Select the toggle object
+2. Click **Add UI Toggle** in the inspector
+3. A Canvas with VRCUiShape, checkmark indicator, and TextMeshPro label is created
+4. The checkmark is automatically added to the toggle objects array
+
+**Remove UI Toggle**: Click to remove the created UI elements
+
+### Prefab Instance Handling
+
+When working with prefab instances, the inspector shows an **Unpack Prefab** option when modifications require unpacking.
 
 ### How Persistence Works
 

@@ -2,13 +2,19 @@
 
 A comprehensive VRChat world toolkit for atmosphere presets, smart toggles, world auditing, and optimization tools.
 
+![Strange Toolkit Logo](https://bellastrangevr.github.io/StrangeToolkit/logo.png)
+
 ## Features
 
 - **Atmosphere System** - Create and switch between multiple atmosphere presets (skybox, fog, linked objects)
-- **Smart Toggles** - Persistent interactive objects with state saving
+- **Smart Toggles** - Persistent interactive objects with world-space UI toggle creation
+- **Object Cleanup** - Track pickupable objects and reset them with StrangeCleanup component
 - **World Auditor** - Performance scanner for PC and Quest optimization
+- **GPU Instancing** - Hierarchical instancing detection with material consolidation and static batching integration
+- **Lighting Workflow** - Streamlined 3-step workflow with presets, PC/Quest settings, and Bakery integration
 - **Quest Conversion** - Automated workflow for creating Quest-compatible world versions
-- **Material Manager** - Batch shader swapping with whitelist/blacklist support
+- **Material Manager** - Batch shader swapping with whitelist/blacklist support and material thumbnails
+- **External Tools Integration** - Detects Bakery GPU Lightmapper and RedSim Light Volumes
 - **Expansions** - Modular add-on system for community extensions
 
 ## Quick Start
@@ -35,6 +41,7 @@ A comprehensive VRChat world toolkit for atmosphere presets, smart toggles, worl
 ### Runtime Components
 - [[StrangeHub]] - Central world manager
 - [[StrangeToggle]] - Interactive toggle system
+- [[StrangeCleanup]] - Object reset system
 - [[StrangeAtmosphereSwitch]] - In-world atmosphere cycling
 
 ## Requirements

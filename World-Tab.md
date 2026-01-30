@@ -74,20 +74,85 @@ When a player interacts with the switch:
 3. Fog updates (if configured)
 4. Linked root objects toggle
 
-## Object Cleanup
+## Object Auto-Cleanup
 
-The cleanup system tracks objects that should return to their original positions.
+The Object Auto-Cleanup section helps you track and reset pickupable objects to their original positions.
+
+### StrangeCleanup Component
+
+**StrangeCleanup** captures object positions when the world loads and resets them on demand.
+
+#### Features
+- Captures original positions/rotations when the world loads
+- Reset button returns all tracked objects to starting positions
+- Automatically drops held pickups before reset
+- Resets Rigidbody velocities
+- Optional audio feedback on reset
+
+### Setting Up Object Cleanup
+
+1. **Track Objects**: In the World tab, add pickupable objects to the tracked list
+   - Use the **Sel** button to select an object in the hierarchy
+   - Use the **X** button to remove an object from tracking
+
+2. **Create Reset Button**: Click **Create** next to "Reset Button" to add a StrangeCleanup component
+   - The component will be created with all tracked objects assigned
+   - A collider is added for player interaction
+
+3. **Add UI Button** (Optional): Click **Add UI Button** to create a world-space VRChat UI button
+   - Automatically creates Canvas, VRCUiShape, and TextMeshPro components
+   - Button is wired to trigger the reset function
+
+### StrangeCleanup Inspector
+
+The custom inspector provides:
+- **Tracked Objects** list with individual remove buttons
+- **Collider Management**: Add Box/Sphere/Capsule/Mesh colliders
+- **UI Button Creation**: Add or remove world-space UI buttons
+- **Audio Source**: Optional audio feedback configuration
 
 ### Use Cases
-- Pickup objects that players drop
+- Pickup objects that players drop around the world
 - Props that get moved during gameplay
-- Any object that needs position reset
+- Throwable items that need periodic reset
+- Any object that should return to its starting position
 
-### Setting Up Cleanup
+## External Tools Status
 
-1. Add objects to the `cleanupProps` array on StrangeHub
-2. The hub will track their initial positions
-3. Call cleanup methods at runtime to restore positions
+The World tab displays the installation status of recommended external tools that enhance world optimization.
+
+### Bakery GPU Lightmapper
+
+A powerful GPU-based lightmapper that produces higher quality lightmaps faster than Unity's built-in solution.
+
+**Status Display:**
+- **[Installed]** (green) - Bakery is detected and ready to use
+- **[Not Found]** (gray) - Bakery is not installed
+
+**Get Bakery:**
+Click the "Get Bakery" button to open the Unity Asset Store page.
+
+[Bakery on Asset Store](https://assetstore.unity.com/packages/tools/level-design/bakery-gpu-lightmapper-122218)
+
+### RedSim Light Volumes
+
+Light Probe Proxy Volume implementation for VRChat worlds. Essential for proper lighting on dynamic objects like avatars and pickups.
+
+**Status Display:**
+- **[Installed]** (green) - RedSim Light Volumes is detected
+- **[Not Found]** (gray) - Not installed
+
+**Get RedSim:**
+Click the "Get RedSim" button to open the VPM listing page.
+
+[RedSim VPM Listing](https://redsim.github.io/vpmlisting/)
+
+### Why These Tools?
+
+| Tool | Purpose |
+|------|---------|
+| **Bakery** | Faster, higher-quality lightmap baking with GPU acceleration |
+| **RedSim LPPV** | Proper lighting on dynamic objects without performance cost of realtime lights |
 
 ## Best Practices
 
