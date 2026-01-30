@@ -76,13 +76,15 @@ When a player interacts with the switch:
 
 ## Object Auto-Cleanup
 
-The Object Auto-Cleanup section helps you track and reset pickupable objects to their original positions.
+The Object Auto-Cleanup section helps you track and reset pickupable objects to their original positions. You can create **multiple cleanup groups**, each with its own reset button and tracked objects.
 
 ### StrangeCleanup Component
 
 **StrangeCleanup** captures object positions when the world loads and resets them on demand.
 
 #### Features
+- **Multiple cleanup groups** - Create separate reset buttons for different object sets
+- Each group manages its own tracked objects independently
 - Captures original positions/rotations when the world loads
 - Reset button returns all tracked objects to starting positions
 - Automatically drops held pickups before reset
@@ -92,41 +94,53 @@ The Object Auto-Cleanup section helps you track and reset pickupable objects to 
 
 ### Setting Up Object Cleanup
 
-1. **Track Objects**: In the World tab, add pickupable objects to the tracked list
-   - Use the **Sel** button to select an object in the hierarchy
-   - Use the **X** button to remove an object from tracking
+1. **Create a Cleanup Group**:
+   - Select objects you want to track in the Hierarchy
+   - In the World tab, click **+ New Cleanup Group**
+   - Selected objects are automatically added to the new group
 
-2. **Create Reset Button**: Click **Create** next to "Reset Button" to add a StrangeCleanup component
-   - The component will be created with all tracked objects assigned
-   - A collider is added for player interaction
+2. **Add More Objects**: In the StrangeCleanup Inspector:
+   - Drag objects from the Hierarchy into the drop area
+   - Use **Sel** to select an object, **X** to remove it
 
 3. **Add UI Button** (Optional): Click **Add UI Button** to create a world-space VRChat UI button
    - Automatically creates Canvas, VRCUiShape, and TextMeshPro components
    - Button is wired to trigger the reset function
 
+### Multiple Cleanup Groups
+
+You can create multiple cleanup groups for different purposes:
+- **Lobby props** - One reset button for lobby items
+- **Game props** - Another reset button for game-specific items
+- **Decorations** - Separate reset for decorative objects
+
+Each group appears in:
+- The **World Tab** with object count and sync status
+- The **StrangeHub Inspector** under "Linked Cleanup Groups"
+
 ### StrangeCleanup Inspector
 
-The custom inspector provides:
-- **Global Sync** toggle to sync reset to all players
-- **Auto Respawn** toggle with configurable idle time
-- **Tracked Objects** list with individual remove buttons
-- **Collider Management**: Add Box/Sphere/Capsule/Mesh colliders
-- **UI Button Creation**: Add or remove world-space UI buttons
-- **Audio Source**: Optional audio feedback configuration
+The custom inspector provides four sections:
+
+1. **Tracked Objects** - Add/remove objects to reset
+2. **Options** - Global Sync and Auto Respawn settings
+3. **The Feedback (Sound)** - Audio configuration
+4. **The Trigger (Collider)** - Interaction collider setup
 
 ### Global Sync
 
 When **Global Sync** is enabled:
 - Reset action syncs to all players in the instance
 - All players see objects return to their starting positions
+- VRCObjectSync components are automatically added to tracked objects
 
 ### Auto Respawn
 
 When **Auto Respawn** is enabled:
-- Objects automatically reset after being idle for the configured time
+- Objects automatically reset after the configured time since last dropped
 - Idle time is configurable from 1 to 60 minutes
 - Only triggers for objects that have moved from their spawn position
-- Objects are tracked individually - each resets based on its own idle time
+- Objects are tracked individually - each resets based on its own drop time
 
 **With Global Sync:** Master handles timing, VRCObjectSync syncs position to all players.
 
@@ -137,6 +151,7 @@ When **Auto Respawn** is enabled:
 - Props that get moved during gameplay
 - Throwable items that need periodic reset
 - Any object that should return to its starting position
+- Separate reset buttons for different areas or game modes
 
 ## External Tools Status
 
