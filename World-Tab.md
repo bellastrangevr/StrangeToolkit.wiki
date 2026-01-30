@@ -108,6 +108,7 @@ The Object Auto-Cleanup section helps you track and reset pickupable objects to 
 
 The custom inspector provides:
 - **Global Sync** toggle to sync reset to all players
+- **Auto Respawn** toggle with configurable idle time
 - **Tracked Objects** list with individual remove buttons
 - **Collider Management**: Add Box/Sphere/Capsule/Mesh colliders
 - **UI Button Creation**: Add or remove world-space UI buttons
@@ -118,6 +119,18 @@ The custom inspector provides:
 When **Global Sync** is enabled:
 - Reset action syncs to all players in the instance
 - All players see objects return to their starting positions
+
+### Auto Respawn
+
+When **Auto Respawn** is enabled:
+- Objects automatically reset after being idle for the configured time
+- Idle time is configurable from 1 to 60 minutes
+- Only triggers for objects that have moved from their spawn position
+- Objects are tracked individually - each resets based on its own idle time
+
+**With Global Sync:** Master handles timing, VRCObjectSync syncs position to all players.
+
+**Without Global Sync:** Each player runs their own timer. Resets are local only.
 
 ### Use Cases
 - Pickup objects that players drop around the world
