@@ -8,6 +8,7 @@ A comprehensive VRChat world toolkit for atmosphere presets, smart toggles, worl
 
 - **Atmosphere System** - Create and switch between multiple atmosphere presets (skybox, fog, linked objects)
 - **Smart Toggles** - Persistent interactive objects with world-space UI toggle creation
+- **Video Player Management** - Unified setup for 6 video player systems with inline settings and auto-wiring
 - **Object Cleanup** - Track pickupable objects and reset them with StrangeCleanup component
 - **World Auditor** - Performance scanner for PC and Quest optimization
 - **GPU Instancing** - Hierarchical instancing detection with material consolidation and static batching integration
@@ -32,7 +33,7 @@ A comprehensive VRChat world toolkit for atmosphere presets, smart toggles, worl
 
 ### Editor Tabs
 - [[World Tab]] - Hub setup, atmosphere presets, object cleanup
-- [[Visuals Tab]] - Lighting tools, material manager, shader swapper
+- [[Visuals Tab]] - Video player setup, lighting tools, material manager, shader swapper
 - [[Interactables Tab]] - Smart toggles and interactive objects
 - [[Auditor Tab]] - Performance scanning and optimization
 - [[Quest Tab]] - Quest conversion workflow
@@ -42,6 +43,7 @@ A comprehensive VRChat world toolkit for atmosphere presets, smart toggles, worl
 - [[StrangeHub]] - Central world manager
 - [[StrangeToggle]] - Interactive toggle system
 - [[StrangeCleanup]] - Object reset system
+- [[StrangeVideo]] - Video player management
 - [[StrangeAtmosphereSwitch]] - In-world atmosphere cycling
 
 ## Requirements

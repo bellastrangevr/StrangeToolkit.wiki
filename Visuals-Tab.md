@@ -5,7 +5,43 @@
 > *Coming soon - video tutorial placeholder*
 > <!-- Replace with: [![Video Title](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID) -->
 
-The Visuals tab provides a streamlined lighting workflow, GPU instancing tools, and material management utilities.
+The Visuals tab provides video player setup, a streamlined lighting workflow, GPU instancing tools, and material management utilities.
+
+## Video Workflow
+
+The Video section provides a unified workflow for adding and configuring video players in your world. See [[StrangeVideo]] for full component documentation.
+
+### Adding a Video Player
+
+1. Select a video player from the dropdown (only installed players appear)
+2. Click **Add** to instantiate the player prefab in your scene
+3. The status panel updates to show the new player
+
+### Status Panel
+
+The status panel shows the wiring state of your video setup:
+
+- **Video Player** — Whether a supported player exists in the scene
+- **AudioLink** — Whether AudioLink is present and connected (only shown after a player exists)
+- **StrangeHub** — Whether the hub is linked (only shown after a player exists)
+- **StrangeVideo** — Whether the StrangeVideo component is present and wired (only shown after a player exists)
+
+Click **Fix** next to any issue to auto-wire it.
+
+### Inline Player Settings
+
+When a video player is detected, its common settings appear directly in the dashboard — no need to navigate to the player's own inspector. Settings vary by player type and include things like autoplay URLs, volume, sync options, security, and optional components.
+
+### Supported Players
+
+| Player | When to Use |
+|--------|-------------|
+| **ProTV** | Big theatrical spaces or event worlds with polished controls and host/admin support |
+| **iwaSync3** | Performance-focused worlds needing synced playback — lightweight and efficient |
+| **USharpVideo** | Straightforward video with minimal setup — low overhead, ideal for basic screens |
+| **VizVid** | Community spaces with mixed media, watch-together features, and modular design |
+| **YamaPlayer** | Advanced UI with playlists, queues, and streaming — great for lounges and social hubs |
+| **VideoTXL** | Solid synced playback with flexible control options — reliable group watching |
 
 ## Lighting Workflow
 
