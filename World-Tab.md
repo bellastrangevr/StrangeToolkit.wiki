@@ -25,7 +25,7 @@ The toolkit shows whether a hub is present:
 
 ## Atmosphere Presets
 
-Atmosphere presets let you define multiple environment configurations that players can switch between at runtime.
+Create your own atmosphere presets to define multiple environment configurations that players can switch between at runtime.
 
 ### What's in a Preset?
 

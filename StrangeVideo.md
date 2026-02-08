@@ -93,6 +93,34 @@ When AVPro Video is present, StrangeVideo includes a play mode shim that enables
 
 The shim supports URL resolution via yt-dlp for YouTube and other streaming URLs.
 
+## Recommended: VRCVideoCacher
+
+[VRCVideoCacher](https://github.com/EllyVR/VRCVideoCacher) is a free tool that caches VRChat videos to local disk and fixes YouTube videos from failing to load. It works alongside any video player system.
+
+**Why use it:**
+- **Fixes YouTube loading failures** — works around bot detection that causes videos to fail
+- **Caches videos locally** — repeat playback is instant, no re-downloading
+- **Auto-installs codecs** — adds missing VP9, AV1, and AC-3 codecs for better compatibility
+- **Configurable storage** — set resolution limits and storage caps
+- **URL blocking** — block specific URLs with customizable redirects
+
+Recommended for all VRChat users — video loading issues are common and this tool fixes most of them.
+
+- [Get on Steam (Free)](https://store.steampowered.com/app/4296960/VRCVideoCacher/)
+- [GitHub (Source & Docs)](https://github.com/EllyVR/VRCVideoCacher)
+
+### Fynn's Enhanced Fork
+
+[Fynn's fork](https://github.com/Fynn9563/VRCVideoCacher) extends VRCVideoCacher with additional features:
+
+- **Video thumbnails** — browse cached videos with thumbnail previews extracted via FFmpeg
+- **Batch pre-caching** — download multiple videos ahead of time with a URL list
+- **Custom domain caching** — cache videos from non-YouTube domains
+- **Cookie management** — setup wizard for logged-in YouTube playback
+- **YouTube metadata** — displays video titles in the cache browser via oEmbed API
+
+- [Fynn's Fork (GitHub)](https://github.com/Fynn9563/VRCVideoCacher)
+
 ## Best Practices
 
 ### Player Selection

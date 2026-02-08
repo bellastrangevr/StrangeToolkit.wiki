@@ -1,6 +1,6 @@
 # StrangeAtmosphereSwitch
 
-StrangeAtmosphereSwitch is a simple interactive component that cycles through atmosphere presets when players interact with it.
+StrangeAtmosphereSwitch is a simple interactive component that cycles through your atmosphere presets when players interact with it.
 
 > **Video Tutorial**
 >
@@ -9,7 +9,7 @@ StrangeAtmosphereSwitch is a simple interactive component that cycles through at
 
 ## Overview
 
-Use this component to give players control over the world's atmosphere. When interacted with, it tells the [[StrangeHub]] to switch to the next atmosphere preset.
+Use this component to give players control over the world's atmosphere. When interacted with, it tells the [[StrangeHub]] to switch to the next atmosphere preset you've configured.
 
 ## Properties
 
