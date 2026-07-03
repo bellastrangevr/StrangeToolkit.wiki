@@ -43,6 +43,15 @@ When a video player is detected, its common settings appear directly in the dash
 | **YamaPlayer** | Advanced UI with playlists, queues, and streaming — great for lounges and social hubs |
 | **VideoTXL** | Solid synced playback with flexible control options — reliable group watching |
 
+### Satellite Screen Tool
+
+Creates a duplicate screen object for showing the same video feed at a second location — for example, a screen on the back of a two-sided setup, or a mirrored screen in another room. Since the video player writes its output to the screen's *material*, a satellite screen shares the same live video automatically without needing its own player or sync logic.
+
+1. Assign your existing video screen to **Main Screen**
+2. Click **Create Satellite**
+
+The tool duplicates the object (parented next to the original, named `<OriginalName>_Satellite`) and strips everything except the parts needed to actually display the material — Transform, Mesh Filter, Mesh Renderer, and any Collider/RectTransform/CanvasRenderer. No video player scripts, sync components, or other logic get copied, so the satellite is purely a visual duplicate. Supports Undo.
+
 ## Lighting Workflow
 
 The Lighting Workflow section provides a streamlined 3-step process for setting up world lighting. A PC/Quest mode indicator shows your current build target.
