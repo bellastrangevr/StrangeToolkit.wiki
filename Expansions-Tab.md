@@ -88,8 +88,6 @@ Expansions are designed to be shareable:
 2. Users extract to their `Expansions/` folder
 3. The toolkit automatically detects it
 
-**Note:** The `Expansions/` folder is gitignored by default in Strange Toolkit, so expansions are user-managed content.
-
 ## Tips for Expansion Developers
 
 ### Dependencies
