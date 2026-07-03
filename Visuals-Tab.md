@@ -158,9 +158,9 @@ Each material in the list shows:
 
 ### Whitelist vs Blacklist Mode
 
-Toggle between two modes:
+Toggle between two modes. **Whitelist is the default** so that dragging items into the list isolates them, rather than accidentally applying an operation to your entire scene.
 
-**Whitelist Mode:**
+**Whitelist Mode (default):**
 - Only affects materials/objects in the list
 - Everything else is protected
 - Use when you want to target specific items
@@ -203,9 +203,15 @@ Shaders are sorted by priority:
 
 ### What's Preserved
 
-When swapping shaders:
-- **Main texture** (`_MainTex`) is preserved and remapped
-- Other properties may need manual adjustment
+The swapper doesn't just look for exact property names like `_MainTex` — it recognizes a wide range of shader/studio naming conventions, so textures carry over correctly on far more third-party shaders, including ShaderGraph-based asset packs:
+
+- **Albedo, Normal, and Height/Parallax maps** — detected by common naming patterns, then by keyword scanning every texture slot on the shader if nothing matches exactly, and finally by falling back to the first genuine texture slot if nothing else can be identified
+- **Emission maps** — detected and enabled automatically (raw emission *color* values are intentionally not carried over, since they're often paired with a separate intensity multiplier that can't be read reliably, and a stale value can incorrectly show as a full bright emission)
+- **Packed ORM (Occlusion/Roughness/Metallic) textures** — detected and flagged with a console warning, but only transferred into the Metallic slot if you enable **"Also transfer packed ORM/Metallic maps"** in the Shader Swapper. It's off by default since ORM's channel packing (Occlusion=R, Roughness=G, Metallic=B) generally doesn't match what shaders like Standard expect (Metallic=R, Smoothness=Alpha) — check the result before relying on it
+- **Alpha Cutout and two-sided (Render Face) rendering** — carried over automatically when swapping into Standard or Bakery/Standard, so cutout foliage and double-sided cards don't turn into solid blocky rectangles after a swap
+- Materials on **disabled/inactive objects** are included in both Whitelist and "Apply to All" swaps — toggle systems and hidden props aren't silently skipped
+
+> **Note:** No two shaders render a texture identically — lighting model, color handling, and channel packing all vary. Expect some visual differences after a swap, and check affected materials before relying on the result. The swap button's tooltip carries this same reminder.
 
 ### Undo Support
 

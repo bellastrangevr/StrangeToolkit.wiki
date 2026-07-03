@@ -63,6 +63,7 @@ For Unity's built-in video player (or players without their own sync), StrangeVi
 3. **Clients** compare their playback time against the synced timestamp
 4. If the difference exceeds `clientSyncThreshold`, the client seeks to the correct time
 5. On **late join**, the master immediately broadcasts the current timestamp
+6. If the **instance master leaves**, sync correctly resumes under whoever becomes the new master — it no longer silently stops for the rest of the instance
 
 ### When to Disable
 
@@ -91,7 +92,7 @@ The StrangeVideo inspector provides:
 
 When AVPro Video is present, StrangeVideo includes a play mode shim that enables in-editor video playback. This allows testing video URLs directly in the Unity editor without uploading to VRChat.
 
-The shim supports URL resolution via yt-dlp for YouTube and other streaming URLs.
+The shim supports URL resolution via yt-dlp for YouTube and other streaming URLs. Failed resolves (or non-HTTPS sources) now report a single, correct result instead of occasionally firing a second, contradictory callback.
 
 ## Recommended: VRCVideoCacher
 
